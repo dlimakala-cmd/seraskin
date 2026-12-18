@@ -10,36 +10,23 @@
       --latte: #E7D8C9;
       --sand: #EFE8DF;
       --surface: #F6F2EB;
-      --card: #E4DDD2;
       --text: #23211F;
       --muted: #5F5A53;
       --border: #C9BFA9;
       --green: #586B59;
       --btn: #3B352F;
-      --btn-hover: #534B43;
+      --hero-img: url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1600&q=80');
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', sans-serif;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(88, 107, 89, 0.26), transparent 45%),
-        radial-gradient(circle at 88% 20%, rgba(168, 133, 102, 0.28), transparent 45%),
-        linear-gradient(160deg, var(--sage) 0%, var(--sand) 50%, var(--latte) 100%);
+      background: linear-gradient(160deg, var(--sage) 0%, var(--sand) 50%, var(--latte) 100%);
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-    }
-
-    .announcement {
-      background: rgba(88, 107, 89, 0.16);
-      text-align: center;
-      padding: 9px 16px;
-      font-size: 0.78rem;
-      text-transform: lowercase;
-      border-bottom: 1px solid var(--border);
     }
 
     header {
@@ -47,12 +34,12 @@
       justify-content: space-between;
       align-items: center;
       padding: 18px 6%;
-      background: rgba(239, 232, 223, 0.88);
+      background: rgba(239, 232, 223, 0.9);
       backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
-      border-bottom: 1px solid var(--border);
     }
 
     .logo { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.04em; text-transform: lowercase; }
@@ -69,11 +56,29 @@
       cursor: pointer;
     }
 
+    .hero-wrap {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 6%;
+    }
+
     .hero {
-      padding: 48px 6% 28px;
-      max-width: 1280px;
-      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      padding: 88px 28px;
       text-align: center;
+      background:
+        linear-gradient(160deg, rgba(220, 229, 220, 0.84), rgba(239, 232, 223, 0.78), rgba(231, 216, 201, 0.86)),
+        var(--hero-img) center / cover no-repeat;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      margin: 0 auto;
     }
 
     .tag {
@@ -81,17 +86,18 @@
       font-size: 0.78rem;
       color: var(--green);
       font-weight: 600;
-      background: rgba(88, 107, 89, 0.14);
-      padding: 4px 14px;
+      background: rgba(246, 242, 235, 0.9);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       text-transform: lowercase;
     }
 
-    .hero h1 { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.03em; text-transform: lowercase; margin-bottom: 10px; }
-    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto; font-size: 0.95rem; }
+    .hero h1 { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.03em; text-transform: lowercase; margin-bottom: 12px; }
+    .hero p { color: var(--text); opacity: 0.88; margin: 0 auto; font-size: 0.98rem; }
 
-    .shop { padding: 24px 6% 72px; max-width: 1280px; margin: 0 auto; }
+    .shop { padding: 36px 6% 64px; max-width: 1200px; margin: 0 auto; }
 
     .products-grid {
       display: grid;
@@ -116,7 +122,6 @@
       flex-direction: column;
       justify-content: space-between;
       margin-bottom: 14px;
-      border: 1px solid rgba(59, 53, 47, 0.08);
     }
 
     .badge {
@@ -138,10 +143,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
       text-transform: lowercase;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       box-shadow: 0 10px 20px rgba(35, 33, 31, 0.08);
     }
 
@@ -180,12 +184,9 @@
     .cart-drawer.open { right: 0; }
 
     .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .cart-header h2 { font-size: 1.15rem; font-weight: 500; text-transform: lowercase; }
-    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
     .cart-items { flex: 1; overflow-y: auto; padding: 14px 0; }
-    .empty-msg { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 36px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
     .cart-footer { border-top: 1px solid var(--border); padding-top: 14px; }
     .cart-total { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 12px; }
@@ -195,124 +196,164 @@
     footer { text-align: center; padding: 24px 6%; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); text-transform: lowercase; }
 
     @media (max-width: 1024px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .products-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .hero { padding: 64px 20px; }
+      .hero h1 { font-size: 2rem; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="announcement">free worldwide shipping on orders over $50</div>
 
   <header>
     <div class="logo">sera skin</div>
-    <button class="bag-btn" id="openBagBtn">bag (<span id="bagCount">0</span>)</button>
+    <button class="bag-btn" onclick="openBag()">bag (<span id="bagCount">0</span>)</button>
   </header>
 
-  <section class="hero">
-    <span class="tag">the full routine</span>
-    <h1>everyday essentials for dewy skin</h1>
-    <p>minimalist, gentle, fragrance-free formulas designed to nourish your barrier and give you a calm glass-skin finish.</p>
-  </section>
+  <div class="hero-wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="tag">the full routine</span>
+        <h1>everyday essentials for dewy skin</h1>
+        <p>minimalist, gentle, fragrance-free formulas designed to nourish your barrier and give you a calm glass-skin finish.</p>
+      </div>
+    </section>
+  </div>
 
   <section class="shop">
-    <div class="products-grid" id="productsGrid"></div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-visual" style="background: linear-gradient(160deg, #CFE0CF, #E9DFD3);">
+          <span class="badge">bestseller</span>
+          <div class="bottle-mock">oil</div>
+        </div>
+        <div class="product-info">
+          <h3>glazing oil serum</h3>
+          <span class="product-price">$28.00</span>
+        </div>
+        <p class="product-desc">lightweight botanical oil for a dewy glass-skin finish.</p>
+        <button class="add-btn" onclick="addToCart('glazing oil serum', 28)">add to bag</button>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual" style="background: linear-gradient(160deg, #E8D5C4, #F2ECE5);">
+          <span class="badge">new</span>
+          <div class="bottle-mock">lip</div>
+        </div>
+        <div class="product-info">
+          <h3>peptide lip treatment</h3>
+          <span class="product-price">$16.00</span>
+        </div>
+        <p class="product-desc">restorative lip balm for naturally plump, pillowy lips.</p>
+        <button class="add-btn" onclick="addToCart('peptide lip treatment', 16)">add to bag</button>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual" style="background: linear-gradient(160deg, #D5E2D7, #DFD4C7);">
+          <span class="badge">daily step</span>
+          <div class="bottle-mock">cream</div>
+        </div>
+        <div class="product-info">
+          <h3>barrier restore cream</h3>
+          <span class="product-price">$32.00</span>
+        </div>
+        <p class="product-desc">rich yet lightweight moisturizer to comfort dry skin.</p>
+        <button class="add-btn" onclick="addToCart('barrier restore cream', 32)">add to bag</button>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual" style="background: linear-gradient(160deg, #DFD2C3, #D5E0D5);">
+          <span class="badge">hydrating</span>
+          <div class="bottle-mock">milk</div>
+        </div>
+        <div class="product-info">
+          <h3>glazing milk essence</h3>
+          <span class="product-price">$30.00</span>
+        </div>
+        <p class="product-desc">nutrient-rich milky essence that preps and calms skin.</p>
+        <button class="add-btn" onclick="addToCart('glazing milk essence', 30)">add to bag</button>
+      </div>
+
+    </div>
   </section>
 
   <footer>&copy; 2026 sera skin. minimalist skincare e-commerce concept.</footer>
 
-  <div class="overlay" id="overlay"></div>
+  <div class="overlay" id="overlay" onclick="closeBag()"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h2>your bag</h2>
-      <button class="close-btn" id="closeBagBtn">&times;</button>
+      <button class="close-btn" onclick="closeBag()">&times;</button>
     </div>
-    <div class="cart-items" id="cartItems"><p class="empty-msg">your bag is empty.</p></div>
+    <div class="cart-items" id="cartItems">
+      <p style="color:#5F5A53; text-align:center; margin-top:36px;">your bag is empty.</p>
+    </div>
     <div class="cart-footer">
       <div class="cart-total"><span>total</span><span id="cartTotal">$0.00</span></div>
       <input type="text" class="checkout-input" id="customerName" placeholder="full name" />
       <input type="text" class="checkout-input" id="customerCity" placeholder="city / country" />
-      <button class="checkout-btn" id="whatsappCheckout">order on whatsapp</button>
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">order on whatsapp</button>
     </div>
   </aside>
 
   <script>
-    const products = [
-      { id: 1, name: 'glazing oil serum', price: 28, badge: 'bestseller', tone: 'linear-gradient(160deg, #CFE0CF, #E9DFD3)', label: 'oil', desc: 'lightweight botanical oil for a dewy glass-skin finish.' },
-      { id: 2, name: 'peptide lip treatment', price: 16, badge: 'new', tone: 'linear-gradient(160deg, #E8D5C4, #F2ECE5)', label: 'lip', desc: 'restorative lip balm for naturally plump, pillowy lips.' },
-      { id: 3, name: 'barrier restore cream', price: 32, badge: 'daily step', tone: 'linear-gradient(160deg, #D5E2D7, #DFD4C7)', label: 'cream', desc: 'rich yet lightweight moisturizer to comfort dry skin.' },
-      { id: 4, name: 'glazing milk essence', price: 30, badge: 'hydrating', tone: 'linear-gradient(160deg, #DFD2C3, #D5E0D5)', label: 'milk', desc: 'nutrient-rich milky essence that preps and calms skin.' }
-    ];
-
     let cart = [];
-    const productsGrid = document.getElementById('productsGrid');
-    const bagCount = document.getElementById('bagCount');
-    const cartItems = document.getElementById('cartItems');
-    const cartTotal = document.getElementById('cartTotal');
-    const overlay = document.getElementById('overlay');
-    const cartDrawer = document.getElementById('cartDrawer');
 
-    productsGrid.innerHTML = products.map(p => `
-      <div class="product-card">
-        <div class="product-visual" style="background:${p.tone}">
-          <span class="badge">${p.badge}</span>
-          <div class="bottle-mock">${p.label}</div>
-        </div>
-        <div class="product-info">
-          <h3>${p.name}</h3>
-          <span class="product-price">$${p.price.toFixed(2)}</span>
-        </div>
-        <p class="product-desc">${p.desc}</p>
-        <button class="add-btn" onclick="addToCart(${p.id})">add to bag</button>
-      </div>
-    `).join('');
+    function openBag() {
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+    }
 
-    function openBag() { overlay.classList.add('open'); cartDrawer.classList.add('open'); }
-    function closeBag() { overlay.classList.remove('open'); cartDrawer.classList.remove('open'); }
-    document.getElementById('openBagBtn').addEventListener('click', openBag);
-    document.getElementById('closeBagBtn').addEventListener('click', closeBag);
-    overlay.addEventListener('click', closeBag);
+    function closeBag() {
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+    }
 
-    function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...products.find(p => p.id === id), qty: 1 });
+    function addToCart(name, price) {
+      const found = cart.find(i => i.name === name);
+      if (found) found.qty += 1;
+      else cart.push({ name, price, qty: 1 });
       renderCart();
       openBag();
     }
 
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
       renderCart();
     }
 
     function renderCart() {
-      bagCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
-      cartTotal.textContent = $${cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2)};
-      if (!cart.length) { cartItems.innerHTML = '<p class="empty-msg">your bag is empty.</p>'; return; }
-      cartItems.innerHTML = cart.map(item => `
+      document.getElementById('bagCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartTotal').textContent = '$' + cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p style="color:#5F5A53; text-align:center; margin-top:36px;">your bag is empty.</p>';
+        return;
+      }
+      box.innerHTML = cart.map((item, idx) => `
         <div class="cart-item">
           <div><h4>${item.name}</h4><span>$${item.price.toFixed(2)} each</span></div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-            <span>${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          <div>
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span style="margin:0 6px;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
           </div>
         </div>
       `).join('');
     }
 
-    document.getElementById('whatsappCheckout').addEventListener('click', () => {
-      if (!cart.length) return alert('Please add at least one product to your bag.');
+    function checkoutWhatsApp() {
+      if (!cart.length) return alert('Please add at least one product.');
       const name = document.getElementById('customerName').value.trim();
       const city = document.getElementById('customerCity').value.trim();
       if (!name || !city) return alert('Please enter your name and city/country.');
-      const itemsList = cart.map(i => - ${i.name} (x${i.qty}): $${(i.price * i.qty).toFixed(2)}).join('\n');
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
+      const items = cart.map(i => - ${i.name} (x${i.qty}): $${(i.price * i.qty).toFixed(2)}).join('\n');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
       const phone = '212600000000';
-      const message = hello sera skin! i'd like to order:\n${itemsList}\n\ntotal: $${total}\nname: ${name}\nlocation: ${city};
-      window.open(https://wa.me/${phone}?text=${encodeURIComponent(message)}, '_blank');
-    });
+      window.open(https://wa.me/${phone}?text=${encodeURIComponent(`hello sera skin! i'd like to order:\n${items}\n\ntotal: $${total}\nname: ${name}\nlocation: ${city})}`, '_blank');
+    }
   </script>
 </body>
 </html>
