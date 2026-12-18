@@ -199,5 +199,6 @@ footer { text-align: center; padding: 24px 6%; color: var(--muted); font-size: 0
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before { animation: none; transform: translate3d(0, 0, 0) scale(1.02); }
+  .hero::before { animation: none; transform: translate3d(0, 0, 0) scale(1.02);
+             transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--scroll-scale, 1.04));   }
 }
