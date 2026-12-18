@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sera skin — glazing oil serum</title>
+  <title>sera skin — minimalist skincare store</title>
   <style>
     :root {
-      --bg: #F3F2EF;
-      --surface: #FFFFFF;
-      --card: #EAE8E3;
-      --text: #1F1F1E;
-      --muted: #6C6B67;
-      --border: #DFDDD7;
-      --btn: #2C2B29;
-      --btn-hover: #474642;
+      --bg-sage: #DCE5DC;
+      --bg-latte: #E7D8C9;
+      --bg-sand: #EFE8DF;
+      --surface: #F6F2EB;
+      --surface-soft: #EDE5DA;
+      --card: #DCE3D8;
+      --text: #23211F;
+      --muted: #5F5A53;
+      --border: #C9BFA9;
+      --accent-green: #586B59;
+      --btn: #3B352F;
+      --btn-hover: #534B43;
     }
 
     * {
@@ -24,21 +28,28 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', sans-serif;
-      background-color: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(132, 163, 134, 0.34), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(191, 152, 117, 0.34), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(124, 154, 128, 0.25), transparent 50%),
+        linear-gradient(160deg, var(--bg-sage) 0%, var(--bg-sand) 48%, var(--bg-latte) 100%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
     /* Announcement Bar */
     .announcement {
-      background: var(--card);
+      background: linear-gradient(90deg, rgba(88, 107, 89, 0.16), rgba(168, 133, 102, 0.18));
       text-align: center;
       padding: 9px 16px;
       font-size: 0.78rem;
       letter-spacing: 0.04em;
-      color: var(--muted);
+      color: var(--text);
       text-transform: lowercase;
+      border-bottom: 1px solid rgba(59, 53, 47, 0.08);
     }
 
     /* Header */
@@ -47,7 +58,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 18px 6%;
-      background: var(--bg);
+      background: rgba(235, 228, 217, 0.78);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -62,9 +74,8 @@
       color: var(--text);
     }
 
-    .nav-btn {
-      text-decoration: none;
-      background: var(--surface);
+    .bag-btn {
+      background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 8px 20px;
@@ -72,34 +83,90 @@
       font-size: 0.85rem;
       font-weight: 500;
       text-transform: lowercase;
+      cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .nav-btn:hover {
-      background: var(--text);
-      color: var(--surface);
+    .bag-btn:hover {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #F6F2EB;
     }
 
     /* Hero Section */
     .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-      padding: 40px 6% 70px;
+      padding: 58px 6% 42px;
+      max-width: 1280px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero .tag {
+      font-size: 0.8rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      text-transform: lowercase;
+      margin-bottom: 10px;
+      display: inline-block;
+      background: rgba(88, 107, 89, 0.12);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Shop Grid */
+    .shop {
+      padding: 30px 6% 80px;
       max-width: 1280px;
       margin: 0 auto;
     }
 
-    .hero-image {
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(59, 53, 47, 0.08);
+    }
+
+    .product-img {
       background: var(--card);
-      border-radius: 24px;
+      border-radius: 16px;
       overflow: hidden;
       aspect-ratio: 4 / 5;
       position: relative;
+      margin-bottom: 14px;
     }
 
-    .hero-image img {
+    .product-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -108,226 +175,213 @@
 
     .badge {
       position: absolute;
-      top: 18px;
-      left: 18px;
-      background: rgba(255, 255, 255, 0.88);
+      top: 12px;
+      left: 12px;
+      background: rgba(237, 229, 218, 0.92);
       backdrop-filter: blur(8px);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 500;
       color: var(--text);
       text-transform: lowercase;
     }
 
-    .hero-content {
-      max-width: 460px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      text-transform: lowercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .hero-content h1 {
-      font-size: 2.5rem;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      font-weight: 500;
-      text-transform: lowercase;
-      margin-bottom: 14px;
-    }
-
-    .hero-content p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-
-    .price-row {
+    .product-info {
       display: flex;
+      justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 4px;
     }
 
-    .price-display {
-      font-size: 1.5rem;
+    .product-info h3 {
+      font-size: 1rem;
       font-weight: 500;
-      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      letter-spacing: -0.01em;
     }
 
-    .price-note {
+    .product-price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(88, 107, 89, 0.12);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-transform: lowercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--btn);
+      color: #F6F2EB;
+      border-color: var(--btn);
+    }
+
+    /* Slide-out Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 33, 31, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 40;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-latte) 100%);
+      z-index: 50;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+      border-left: 1px solid var(--border);
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h2 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-transform: lowercase;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: lowercase;
+    }
+
+    .cart-item-info span {
       font-size: 0.82rem;
       color: var(--muted);
     }
 
-    /* Size Selector */
-    .size-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: block;
-      text-transform: lowercase;
-    }
-
-    .sizes {
+    .qty-controls {
       display: flex;
-      gap: 10px;
-      margin-bottom: 26px;
+      align-items: center;
+      gap: 8px;
     }
 
-    .size-btn {
-      flex: 1;
-      padding: 12px 16px;
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 999px;
       cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text);
-      transition: all 0.2s ease;
+      font-size: 0.9rem;
     }
 
-    .size-btn.active {
-      background: var(--btn);
-      color: #fff;
-      border-color: var(--btn);
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
     }
 
-    .cta-btn {
-      display: block;
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .checkout-input {
       width: 100%;
-      text-align: center;
-      background: var(--btn);
-      color: #fff;
-      padding: 15px 28px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 14px;
       border-radius: 999px;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      text-transform: lowercase;
       border: none;
+      background: var(--btn);
+      color: #F6F2EB;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-transform: lowercase;
       cursor: pointer;
       transition: background 0.25s ease;
     }
 
-    .cta-btn:hover {
+    .checkout-btn:hover {
       background: var(--btn-hover);
-    }
-
-    /* Features / Benefits */
-    .benefits {
-      padding: 50px 6% 70px;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      text-transform: lowercase;
-      margin-bottom: 28px;
-    }
-
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      padding: 28px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-    }
-
-    .card h3 {
-      margin-bottom: 8px;
-      font-size: 1.05rem;
-      font-weight: 500;
-      text-transform: lowercase;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    /* Order Form */
-    .order-wrapper {
-      padding: 0 6% 80px;
-    }
-
-    .order-section {
-      max-width: 560px;
-      margin: 0 auto;
-      background: var(--surface);
-      padding: 40px 36px;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-    }
-
-    .order-section h2 {
-      font-size: 1.5rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      text-transform: lowercase;
-      margin-bottom: 6px;
-    }
-
-    .order-subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 26px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      text-transform: lowercase;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 13px 16px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 0.92rem;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: var(--text);
-    }
-
-    .summary-box {
-      background: var(--bg);
-      padding: 14px 18px;
-      border-radius: 14px;
-      margin: 20px 0;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      font-weight: 500;
     }
 
     footer {
@@ -336,27 +390,23 @@
       color: var(--muted);
       font-size: 0.8rem;
       border-top: 1px solid var(--border);
+      background: rgba(231, 216, 201, 0.35);
       text-transform: lowercase;
     }
 
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      .hero {
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .products-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 24px 6% 50px;
-      }
-
-      .hero-content h1 {
-        font-size: 2rem;
-      }
-
-      .benefits-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .order-section {
-        padding: 28px 22px;
       }
     }
   </style>
@@ -369,137 +419,187 @@
 
   <header>
     <div class="logo">sera skin</div>
-    <a href="#order" class="nav-btn">bag / order</a>
+    <button class="bag-btn" id="openBagBtn">bag (<span id="bagCount">0</span>)</button>
   </header>
 
   <section class="hero">
-    <div class="hero-image">
-      <span class="badge">dewy finish</span>
-      <!-- Replace with your own Canva product image -->
-      <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="glazing oil serum" />
-    </div>
-
-    <div class="hero-content">
-      <span class="tag">the signature step</span>
-      <h1>glazing oil serum</h1>
-      <p>
-        a cushiony, lightweight botanical oil that melts into skin for a calm, dewy, glass-skin finish. vegan, fragrance-free, made for everyday glow.
-      </p>
-
-      <div class="price-row">
-        <div class="price-display" id="priceDisplay">$28.00</div>
-        <span class="price-note">tax included</span>
-      </div>
-
-      <span class="size-label">select size</span>
-      <div class="sizes">
-        <button class="size-btn active" data-size="30ml" data-price="28">30ml — $28</button>
-        <button class="size-btn" data-size="50ml" data-price="42">50ml — $42</button>
-      </div>
-
-      <a href="#order" class="cta-btn">order now</a>
-    </div>
+    <span class="tag">the full routine</span>
+    <h1>everyday essentials for dewy skin</h1>
+    <p>minimalist, gentle, fragrance-free formulas designed to nourish your barrier and give you a calm glass-skin finish.</p>
   </section>
 
-  <section class="benefits">
-    <h2 class="section-title">what it does</h2>
-    <div class="benefits-grid">
-      <div class="card">
-        <h3>instant glass glow</h3>
-        <p>gives your skin a soft, hydrated sheen that sits beautifully alone or under makeup.</p>
-      </div>
-      <div class="card">
-        <h3>barrier support</h3>
-        <p>packed with nourishing plant oils and antioxidants to lock in moisture all day long.</p>
-      </div>
-      <div class="card">
-        <h3>gentle & clean</h3>
-        <p>fragrance-free, non-comedogenic, and thoughtfully formulated for sensitive skin.</p>
-      </div>
-    </div>
+  <section class="shop">
+    <div class="products-grid" id="productsGrid"></div>
   </section>
-
-  <div class="order-wrapper">
-    <section class="order-section" id="order">
-      <h2>complete your order</h2>
-      <p class="order-subtitle">enter your details below to confirm directly via whatsapp.</p>
-
-      <form id="orderForm">
-        <div class="form-group">
-          <label for="customerName">full name</label>
-          <input type="text" id="customerName" placeholder="your name" required />
-        </div>
-
-        <div class="form-group">
-          <label for="customerCity">city / country</label>
-          <input type="text" id="customerCity" placeholder="e.g. london, uk" required />
-        </div>
-
-        <div class="form-group">
-          <label for="quantity">quantity</label>
-          <select id="quantity">
-            <option value="1">1 bottle</option>
-            <option value="2">2 bottles</option>
-            <option value="3">3 bottles</option>
-            <option value="4">4 bottles</option>
-          </select>
-        </div>
-
-        <div class="summary-box">
-          <span id="summaryText">30ml × 1</span>
-          <span id="totalDisplay">$28.00</span>
-        </div>
-
-        <button type="submit" class="cta-btn">confirm on whatsapp</button>
-      </form>
-    </section>
-  </div>
 
   <footer>
     &copy; 2026 sera skin. minimalist skincare e-commerce concept.
   </footer>
 
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>your bag</h2>
+      <button class="close-btn" id="closeBagBtn">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">your bag is empty.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <input type="text" class="checkout-input" id="customerName" placeholder="full name" />
+      <input type="text" class="checkout-input" id="customerCity" placeholder="city / country" />
+      <button class="checkout-btn" id="whatsappCheckout">order on whatsapp</button>
+    </div>
+  </aside>
+
   <script>
-    const sizeButtons = document.querySelectorAll('.size-btn');
-    const priceDisplay = document.getElementById('priceDisplay');
-    const quantitySelect = document.getElementById('quantity');
-    const summaryText = document.getElementById('summaryText');
-    const totalDisplay = document.getElementById('totalDisplay');
-    const orderForm = document.getElementById('orderForm');
+    const products = [
+      {
+        id: 1,
+        name: 'glazing oil serum',
+        price: 28,
+        badge: 'bestseller',
+        desc: 'lightweight botanical oil for a dewy glass-skin finish.',
+        img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 2,
+        name: 'peptide lip treatment',
+        price: 16,
+        badge: 'new',
+        desc: 'restorative lip balm for naturally plump, pillowy lips.',
+        img: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 3,
+        name: 'barrier restore cream',
+        price: 32,
+        badge: 'daily step',
+        desc: 'rich yet lightweight moisturizer to comfort dry skin.',
+        img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 4,
+        name: 'glazing milk essence',
+        price: 30,
+        badge: 'hydrating',
+        desc: 'nutrient-rich milky essence that preps and calms skin.',
+        img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
 
-    let selectedSize = '30ml';
-    let selectedPrice = 28;
+    let cart = [];
 
-    function updateTotal() {
-      const qty = parseInt(quantitySelect.value);
-      const total = selectedPrice * qty;
-      summaryText.textContent = ${selectedSize} × ${qty};
-      totalDisplay.textContent = $${total.toFixed(2)};
+    const productsGrid = document.getElementById('productsGrid');
+    const bagCount = document.getElementById('bagCount');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const overlay = document.getElementById('overlay');
+    const cartDrawer = document.getElementById('cartDrawer');
+
+    productsGrid.innerHTML = products.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          <span class="badge">${p.badge}</span>
+          <img src="${p.img}" alt="${p.name}" />
+        </div>
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <span class="product-price">$${p.price.toFixed(2)}</span>
+        </div>
+        <p class="product-desc">${p.desc}</p>
+        <button class="add-btn" onclick="addToCart(${p.id})">add to bag</button>
+      </div>
+    `).join('');
+
+    function openBag() {
+      overlay.classList.add('open');
+      cartDrawer.classList.add('open');
     }
 
-    sizeButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        sizeButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedSize = btn.dataset.size;
-        selectedPrice = parseFloat(btn.dataset.price);
-        priceDisplay.textContent = $${selectedPrice.toFixed(2)};
-        updateTotal();
-      });
-    });
+    function closeBag() {
+      overlay.classList.remove('open');
+      cartDrawer.classList.remove('open');
+    }
 
-    quantitySelect.addEventListener('change', updateTotal);
+    document.getElementById('openBagBtn').addEventListener('click', openBag);
+    document.getElementById('closeBagBtn').addEventListener('click', closeBag);
+    overlay.addEventListener('click', closeBag);
 
-    orderForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find(p => p.id === id);
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      openBag();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      bagCount.textContent = totalItems;
+      cartTotal.textContent = $${totalPrice.toFixed(2)};
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-msg">your bag is empty.</p>';
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>$${item.price.toFixed(2)} each</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('whatsappCheckout').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Please add at least one product to your bag.');
+        return;
+      }
       const name = document.getElementById('customerName').value.trim();
       const city = document.getElementById('customerCity').value.trim();
-      const qty = quantitySelect.value;
-      const total = (selectedPrice * qty).toFixed(2);
+      if (!name || !city) {
+        alert('Please enter your name and city/country.');
+        return;
+      }
+
+      const itemsList = cart.map(i => - ${i.name} (x${i.qty}): $${(i.price * i.qty).toFixed(2)}).join('\n');
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
 
       // Replace with your WhatsApp number (country code without +)
       const phone = '212600000000';
-      const message = hello sera skin! i'd like to order:\n- product: glazing oil serum (${selectedSize})\n- quantity: ${qty}\n- total: $${total}\n- name: ${name}\n- location: ${city};
+      const message = hello sera skin! i'd like to order:\n${itemsList}\n\ntotal: $${total}\nname: ${name}\nlocation: ${city};
       const url = https://wa.me/${phone}?text=${encodeURIComponent(message)};
       window.open(url, '_blank');
     });
