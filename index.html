@@ -159,5 +159,34 @@
       window.open(https://wa.me/${phone}?text=${encodeURIComponent(`hello sera skin! i'd like to order:\n${items}\n\ntotal: $${total}\nname: ${name}\nlocation: ${city})}`, '_blank');
     }
   </script>
+  <script>
+  (() => {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+
+    const updateScrollMotion = () => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1.5);
+      const yOffset = Math.round(progress * 44);
+      const scale = (1.04 + progress * 0.05).toFixed(3);
+
+      hero.style.setProperty('--parallax-y', ${yOffset}px);
+      hero.style.setProperty('--scroll-scale', scale);
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollMotion);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updateScrollMotion();
+  })();
+</script>
 </body>
 </html>
