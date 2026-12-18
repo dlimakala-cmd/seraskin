@@ -6,76 +6,59 @@
   <title>sera skin — minimalist skincare store</title>
   <style>
     :root {
-      --bg-sage: #DCE5DC;
-      --bg-latte: #E7D8C9;
-      --bg-sand: #EFE8DF;
+      --sage: #DCE5DC;
+      --latte: #E7D8C9;
+      --sand: #EFE8DF;
       --surface: #F6F2EB;
-      --surface-soft: #EDE5DA;
-      --card: #DCE3D8;
+      --card: #E4DDD2;
       --text: #23211F;
       --muted: #5F5A53;
       --border: #C9BFA9;
-      --accent-green: #586B59;
+      --green: #586B59;
       --btn: #3B352F;
       --btn-hover: #534B43;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(132, 163, 134, 0.34), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(191, 152, 117, 0.34), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(124, 154, 128, 0.25), transparent 50%),
-        linear-gradient(160deg, var(--bg-sage) 0%, var(--bg-sand) 48%, var(--bg-latte) 100%);
+        radial-gradient(circle at 15% 12%, rgba(88, 107, 89, 0.26), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(168, 133, 102, 0.28), transparent 45%),
+        linear-gradient(160deg, var(--sage) 0%, var(--sand) 50%, var(--latte) 100%);
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
 
-    /* Announcement Bar */
     .announcement {
-      background: linear-gradient(90deg, rgba(88, 107, 89, 0.16), rgba(168, 133, 102, 0.18));
+      background: rgba(88, 107, 89, 0.16);
       text-align: center;
       padding: 9px 16px;
       font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: var(--text);
       text-transform: lowercase;
-      border-bottom: 1px solid rgba(59, 53, 47, 0.08);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 18px 6%;
-      background: rgba(235, 228, 217, 0.78);
-      backdrop-filter: blur(12px);
+      background: rgba(239, 232, 223, 0.88);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 20;
       border-bottom: 1px solid var(--border);
     }
 
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      text-transform: lowercase;
-      color: var(--text);
-    }
+    .logo { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.04em; text-transform: lowercase; }
 
     .bag-btn {
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 8px 20px;
@@ -84,57 +67,31 @@
       font-weight: 500;
       text-transform: lowercase;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
-    .bag-btn:hover {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #F6F2EB;
-    }
-
-    /* Hero Section */
     .hero {
-      padding: 58px 6% 42px;
+      padding: 48px 6% 28px;
       max-width: 1280px;
       margin: 0 auto;
       text-align: center;
     }
 
-    .hero .tag {
-      font-size: 0.8rem;
-      color: var(--accent-green);
-      font-weight: 600;
-      text-transform: lowercase;
-      margin-bottom: 10px;
+    .tag {
       display: inline-block;
-      background: rgba(88, 107, 89, 0.12);
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 600;
+      background: rgba(88, 107, 89, 0.14);
       padding: 4px 14px;
       border-radius: 999px;
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      font-weight: 500;
-      letter-spacing: -0.03em;
+      margin-bottom: 10px;
       text-transform: lowercase;
-      margin-bottom: 12px;
-      line-height: 1.1;
     }
 
-    .hero p {
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto;
-      font-size: 0.98rem;
-    }
+    .hero h1 { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.03em; text-transform: lowercase; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto; font-size: 0.95rem; }
 
-    /* Shop Grid */
-    .shop {
-      padding: 30px 6% 80px;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
+    .shop { padding: 24px 6% 72px; max-width: 1280px; margin: 0 auto; }
 
     .products-grid {
       display: grid;
@@ -143,279 +100,106 @@
     }
 
     .product-card {
-      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(59, 53, 47, 0.08);
-    }
-
-    .product-img {
-      background: var(--card);
+    .product-visual {
       border-radius: 16px;
-      overflow: hidden;
       aspect-ratio: 4 / 5;
-      position: relative;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       margin-bottom: 14px;
-    }
-
-    .product-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      border: 1px solid rgba(59, 53, 47, 0.08);
     }
 
     .badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(237, 229, 218, 0.92);
-      backdrop-filter: blur(8px);
-      padding: 5px 12px;
+      align-self: flex-start;
+      background: rgba(246, 242, 235, 0.92);
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 500;
-      color: var(--text);
       text-transform: lowercase;
     }
 
-    .product-info {
+    .bottle-mock {
+      margin: auto;
+      width: 68px;
+      height: 128px;
+      border-radius: 24px 24px 14px 14px;
+      border: 1px solid rgba(35, 33, 31, 0.16);
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 4px;
-    }
-
-    .product-info h3 {
-      font-size: 1rem;
-      font-weight: 500;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
       text-transform: lowercase;
-      letter-spacing: -0.01em;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 20px rgba(35, 33, 31, 0.08);
     }
 
-    .product-price {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--accent-green);
-    }
-
-    .product-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      flex-grow: 1;
-    }
+    .product-info { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .product-info h3 { font-size: 0.98rem; font-weight: 500; text-transform: lowercase; }
+    .product-price { font-size: 0.92rem; font-weight: 600; color: var(--green); }
+    .product-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
 
     .add-btn {
       width: 100%;
       padding: 11px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(88, 107, 89, 0.12);
+      background: rgba(88, 107, 89, 0.14);
       color: var(--text);
       font-size: 0.84rem;
       font-weight: 500;
       text-transform: lowercase;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .add-btn:hover {
-      background: var(--btn);
-      color: #F6F2EB;
-      border-color: var(--btn);
-    }
+    .add-btn:hover { background: var(--btn); color: var(--surface); border-color: var(--btn); }
 
-    /* Slide-out Cart Drawer */
     .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(35, 33, 31, 0.34);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 40;
+      position: fixed; inset: 0; background: rgba(35, 33, 31, 0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 40;
     }
-
-    .overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
 
     .cart-drawer {
-      position: fixed;
-      top: 0;
-      right: -420px;
-      width: 100%;
-      max-width: 400px;
-      height: 100%;
-      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-latte) 100%);
-      z-index: 50;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.3s ease;
-      border-left: 1px solid var(--border);
+      position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100%;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--latte) 100%);
+      z-index: 50; padding: 24px; display: flex; flex-direction: column;
+      transition: right 0.3s ease; border-left: 1px solid var(--border);
     }
+    .cart-drawer.open { right: 0; }
 
-    .cart-drawer.open {
-      right: 0;
-    }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .cart-header h2 { font-size: 1.15rem; font-weight: 500; text-transform: lowercase; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 14px 0; }
+    .empty-msg { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 36px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+    .cart-footer { border-top: 1px solid var(--border); padding-top: 14px; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 12px; }
+    .checkout-input { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 8px; }
+    .checkout-btn { width: 100%; padding: 13px; border-radius: 999px; border: none; background: var(--btn); color: var(--surface); font-weight: 500; text-transform: lowercase; cursor: pointer; }
 
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
+    footer { text-align: center; padding: 24px 6%; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); text-transform: lowercase; }
 
-    .cart-header h2 {
-      font-size: 1.2rem;
-      font-weight: 500;
-      text-transform: lowercase;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 0;
-    }
-
-    .empty-msg {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-      margin-top: 40px;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-
-    .cart-item-info h4 {
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-transform: lowercase;
-    }
-
-    .cart-item-info span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .cart-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 14px;
-    }
-
-    .checkout-input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .checkout-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 999px;
-      border: none;
-      background: var(--btn);
-      color: #F6F2EB;
-      font-size: 0.92rem;
-      font-weight: 500;
-      text-transform: lowercase;
-      cursor: pointer;
-      transition: background 0.25s ease;
-    }
-
-    .checkout-btn:hover {
-      background: var(--btn-hover);
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 6%;
-      color: var(--muted);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border);
-      background: rgba(231, 216, 201, 0.35);
-      text-transform: lowercase;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 2.1rem;
-      }
-      .products-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 1024px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .products-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
-  <div class="announcement">
-    free worldwide shipping on orders over $50
-  </div>
+  <div class="announcement">free worldwide shipping on orders over $50</div>
 
   <header>
     <div class="logo">sera skin</div>
@@ -432,27 +216,17 @@
     <div class="products-grid" id="productsGrid"></div>
   </section>
 
-  <footer>
-    &copy; 2026 sera skin. minimalist skincare e-commerce concept.
-  </footer>
+  <footer>&copy; 2026 sera skin. minimalist skincare e-commerce concept.</footer>
 
-  <!-- Cart Drawer -->
   <div class="overlay" id="overlay"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
       <h2>your bag</h2>
       <button class="close-btn" id="closeBagBtn">&times;</button>
     </div>
-
-    <div class="cart-items" id="cartItems">
-      <p class="empty-msg">your bag is empty.</p>
-    </div>
-
+    <div class="cart-items" id="cartItems"><p class="empty-msg">your bag is empty.</p></div>
     <div class="cart-footer">
-      <div class="cart-total">
-        <span>total</span>
-        <span id="cartTotal">$0.00</span>
-      </div>
+      <div class="cart-total"><span>total</span><span id="cartTotal">$0.00</span></div>
       <input type="text" class="checkout-input" id="customerName" placeholder="full name" />
       <input type="text" class="checkout-input" id="customerCity" placeholder="city / country" />
       <button class="checkout-btn" id="whatsappCheckout">order on whatsapp</button>
@@ -461,42 +235,13 @@
 
   <script>
     const products = [
-      {
-        id: 1,
-        name: 'glazing oil serum',
-        price: 28,
-        badge: 'bestseller',
-        desc: 'lightweight botanical oil for a dewy glass-skin finish.',
-        img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        id: 2,
-        name: 'peptide lip treatment',
-        price: 16,
-        badge: 'new',
-        desc: 'restorative lip balm for naturally plump, pillowy lips.',
-        img: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        id: 3,
-        name: 'barrier restore cream',
-        price: 32,
-        badge: 'daily step',
-        desc: 'rich yet lightweight moisturizer to comfort dry skin.',
-        img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        id: 4,
-        name: 'glazing milk essence',
-        price: 30,
-        badge: 'hydrating',
-        desc: 'nutrient-rich milky essence that preps and calms skin.',
-        img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80'
-      }
+      { id: 1, name: 'glazing oil serum', price: 28, badge: 'bestseller', tone: 'linear-gradient(160deg, #CFE0CF, #E9DFD3)', label: 'oil', desc: 'lightweight botanical oil for a dewy glass-skin finish.' },
+      { id: 2, name: 'peptide lip treatment', price: 16, badge: 'new', tone: 'linear-gradient(160deg, #E8D5C4, #F2ECE5)', label: 'lip', desc: 'restorative lip balm for naturally plump, pillowy lips.' },
+      { id: 3, name: 'barrier restore cream', price: 32, badge: 'daily step', tone: 'linear-gradient(160deg, #D5E2D7, #DFD4C7)', label: 'cream', desc: 'rich yet lightweight moisturizer to comfort dry skin.' },
+      { id: 4, name: 'glazing milk essence', price: 30, badge: 'hydrating', tone: 'linear-gradient(160deg, #DFD2C3, #D5E0D5)', label: 'milk', desc: 'nutrient-rich milky essence that preps and calms skin.' }
     ];
 
     let cart = [];
-
     const productsGrid = document.getElementById('productsGrid');
     const bagCount = document.getElementById('bagCount');
     const cartItems = document.getElementById('cartItems');
@@ -506,9 +251,9 @@
 
     productsGrid.innerHTML = products.map(p => `
       <div class="product-card">
-        <div class="product-img">
+        <div class="product-visual" style="background:${p.tone}">
           <span class="badge">${p.badge}</span>
-          <img src="${p.img}" alt="${p.name}" />
+          <div class="bottle-mock">${p.label}</div>
         </div>
         <div class="product-info">
           <h3>${p.name}</h3>
@@ -519,28 +264,16 @@
       </div>
     `).join('');
 
-    function openBag() {
-      overlay.classList.add('open');
-      cartDrawer.classList.add('open');
-    }
-
-    function closeBag() {
-      overlay.classList.remove('open');
-      cartDrawer.classList.remove('open');
-    }
-
+    function openBag() { overlay.classList.add('open'); cartDrawer.classList.add('open'); }
+    function closeBag() { overlay.classList.remove('open'); cartDrawer.classList.remove('open'); }
     document.getElementById('openBagBtn').addEventListener('click', openBag);
     document.getElementById('closeBagBtn').addEventListener('click', closeBag);
     overlay.addEventListener('click', closeBag);
 
     function addToCart(id) {
       const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        const product = products.find(p => p.id === id);
-        cart.push({ ...product, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else cart.push({ ...products.find(p => p.id === id), qty: 1 });
       renderCart();
       openBag();
     }
@@ -549,30 +282,17 @@
       const item = cart.find(i => i.id === id);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
       renderCart();
     }
 
     function renderCart() {
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-      bagCount.textContent = totalItems;
-      cartTotal.textContent = $${totalPrice.toFixed(2)};
-
-      if (cart.length === 0) {
-        cartItems.innerHTML = '<p class="empty-msg">your bag is empty.</p>';
-        return;
-      }
-
+      bagCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+      cartTotal.textContent = $${cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2)};
+      if (!cart.length) { cartItems.innerHTML = '<p class="empty-msg">your bag is empty.</p>'; return; }
       cartItems.innerHTML = cart.map(item => `
         <div class="cart-item">
-          <div class="cart-item-info">
-            <h4>${item.name}</h4>
-            <span>$${item.price.toFixed(2)} each</span>
-          </div>
+          <div><h4>${item.name}</h4><span>$${item.price.toFixed(2)} each</span></div>
           <div class="qty-controls">
             <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
             <span>${item.qty}</span>
@@ -583,25 +303,15 @@
     }
 
     document.getElementById('whatsappCheckout').addEventListener('click', () => {
-      if (cart.length === 0) {
-        alert('Please add at least one product to your bag.');
-        return;
-      }
+      if (!cart.length) return alert('Please add at least one product to your bag.');
       const name = document.getElementById('customerName').value.trim();
       const city = document.getElementById('customerCity').value.trim();
-      if (!name || !city) {
-        alert('Please enter your name and city/country.');
-        return;
-      }
-
+      if (!name || !city) return alert('Please enter your name and city/country.');
       const itemsList = cart.map(i => - ${i.name} (x${i.qty}): $${(i.price * i.qty).toFixed(2)}).join('\n');
       const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
-
-      // Replace with your WhatsApp number (country code without +)
       const phone = '212600000000';
       const message = hello sera skin! i'd like to order:\n${itemsList}\n\ntotal: $${total}\nname: ${name}\nlocation: ${city};
-      const url = https://wa.me/${phone}?text=${encodeURIComponent(message)};
-      window.open(url, '_blank');
+      window.open(https://wa.me/${phone}?text=${encodeURIComponent(message)}, '_blank');
     });
   </script>
 </body>
