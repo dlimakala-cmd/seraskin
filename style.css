@@ -5,7 +5,7 @@
   --text: #2f2a26;
   --muted: #6f665e;
   --white: #ffffff;
-  --hero-img: url('https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1600&q=80');
+  --hero-img: url('./hero.jpg');
 }
 
 * {
