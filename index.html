@@ -10,7 +10,15 @@
 
   <header>
     <div class="logo">sera skin</div>
-    <button class="bag-btn" onclick="openBag()">bag (<span id="bagCount">0</span>)</button>
+<button type="button" class="bag-btn" onclick="openBag()" aria-label="shopping bag">
+  <svg class="bag-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 8h14l-1.2 12.5a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"></path>
+    <path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"></path>
+    <path d="M8.5 11.5v-1"></path>
+    <path d="M15.5 11.5v-1"></path>
+  </svg>
+  <span id="bagCount" class="bag-count">0</span>
+</button>
   </header>
 
   <section class="hero">
