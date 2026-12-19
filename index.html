@@ -133,7 +133,7 @@
       const totalPrice = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
 
       countEl.textContent = totalQty;
-     totalEl.textContent = $${totalPrice.toFixed(2)};
+ totalEl.textContent = '$' + totalPrice.toFixed(2);
 
       if (bag.length === 0) {
         itemsEl.innerHTML = '<p class="empty-msg">your bag is empty.</p>';
