@@ -172,5 +172,21 @@
   window.open('https://wa.me/' + phone + '?text=' + message, '_blank');
     }
   </script>
+  <div id="cartOverlay" class="cart-overlay" onclick="toggleCart(false)"></div>
+
+<aside id="cartDrawer" class="cart-drawer" aria-label="shopping bag">
+  <div class="cart-header">
+    <h3>your bag</h3>
+    <button type="button" class="cart-close" onclick="toggleCart(false)">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>total</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button type="button" class="cart-checkout" onclick="checkoutDemo()">order on whatsapp (demo)</button>
+  </div>
+</aside>
 </body>
 </html>
