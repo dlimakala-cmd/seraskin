@@ -1,11 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  link rel="stylesheet" href="./style.css" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>sera skin — minimalist skincare store</title>
- 
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 
@@ -14,179 +13,152 @@
     <button class="bag-btn" onclick="openBag()">bag (<span id="bagCount">0</span>)</button>
   </header>
 
-  <div class="hero-wrap">
-    <section class="hero">
-      <div class="hero-inner">
-        <span class="tag">the full routine</span>
-        <h1>everyday essentials for dewy skin</h1>
-        <p>minimalist, gentle, fragrance-free formulas designed to nourish your barrier and give you a calm glass-skin finish.</p>
-      </div>
-    </section>
-  </div>
-
-  <section class="shop">
-    <div class="products-grid">
-
-      <div class="product-card">
-        <div class="product-visual" style="background: linear-gradient(160deg, #CFE0CF, #E9DFD3);">
-          <span class="badge">bestseller</span>
-          <div class="bottle-mock">oil</div>
-        </div>
-        <div class="product-info">
-          <h3>glazing oil serum</h3>
-          <span class="product-price">$28.00</span>
-        </div>
-        <p class="product-desc">lightweight botanical oil for a dewy glass-skin finish.</p>
-        <button class="add-btn" onclick="addToCart('glazing oil serum', 28)">add to bag</button>
-      </div>
-
-      <div class="product-card">
-        <div class="product-visual" style="background: linear-gradient(160deg, #E8D5C4, #F2ECE5);">
-          <span class="badge">new</span>
-          <div class="bottle-mock">lip</div>
-        </div>
-        <div class="product-info">
-          <h3>peptide lip treatment</h3>
-          <span class="product-price">$16.00</span>
-        </div>
-        <p class="product-desc">restorative lip balm for naturally plump, pillowy lips.</p>
-        <button class="add-btn" onclick="addToCart('peptide lip treatment', 16)">add to bag</button>
-      </div>
-
-      <div class="product-card">
-        <div class="product-visual" style="background: linear-gradient(160deg, #D5E2D7, #DFD4C7);">
-          <span class="badge">daily step</span>
-          <div class="bottle-mock">cream</div>
-        </div>
-        <div class="product-info">
-          <h3>barrier restore cream</h3>
-          <span class="product-price">$32.00</span>
-        </div>
-        <p class="product-desc">rich yet lightweight moisturizer to comfort dry skin.</p>
-        <button class="add-btn" onclick="addToCart('barrier restore cream', 32)">add to bag</button>
-      </div>
-
-      <div class="product-card">
-        <div class="product-visual" style="background: linear-gradient(160deg, #DFD2C3, #D5E0D5);">
-          <span class="badge">hydrating</span>
-          <div class="bottle-mock">milk</div>
-        </div>
-        <div class="product-info">
-          <h3>glazing milk essence</h3>
-          <span class="product-price">$30.00</span>
-        </div>
-        <p class="product-desc">nutrient-rich milky essence that preps and calms skin.</p>
-        <button class="add-btn" onclick="addToCart('glazing milk essence', 30)">add to bag</button>
-      </div>
-
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">the full routine</p>
+      <h1>everyday essentials for dewy skin</h1>
+      <p class="subtitle">minimalist, gentle, fragrance-free formulas designed to nourish your barrier and give you a calm glass-skin finish.</p>
+      <a href="#products" class="cta-btn">shop collection</a>
     </div>
   </section>
 
-  <footer>&copy; 2026 sera skin. minimalist skincare e-commerce concept.</footer>
+  <main id="products" class="products-section">
+    <div class="products-grid">
 
-  <div class="overlay" id="overlay" onclick="closeBag()"></div>
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
+      <article class="product-card">
+        <div class="product-img img-1"></div>
+        <div class="product-info">
+          <span class="tag">bestseller</span>
+          <h3>glazing oil serum</h3>
+          <p class="price">$28.00</p>
+          <p class="desc">lightweight botanical oil for a dewy glass-skin finish.</p>
+          <button onclick="addToBag('glazing oil serum', 28)">add to bag</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img img-2"></div>
+        <div class="product-info">
+          <span class="tag">new</span>
+          <h3>lip butter balm</h3>
+          <p class="price">$16.00</p>
+          <p class="desc">cushion-soft vegan balm with shea and natural peptides.</p>
+          <button onclick="addToBag('lip butter balm', 16)">add to bag</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img img-3"></div>
+        <div class="product-info">
+          <span class="tag">essential</span>
+          <h3>barrier restore cream</h3>
+          <p class="price">$34.00</p>
+          <p class="desc">rich ceramide moisturizer that calms and locks in hydration.</p>
+          <button onclick="addToBag('barrier restore cream', 34)">add to bag</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-img img-4"></div>
+        <div class="product-info">
+          <span class="tag">gentle</span>
+          <h3>cloud milk cleanser</h3>
+          <p class="price">$22.00</p>
+          <p class="desc">creamy pH-balanced cleanser that removes makeup smoothly.</p>
+          <button onclick="addToBag('cloud milk cleanser', 22)">add to bag</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- سلة التسوق الجانبية -->
+  <div id="bagOverlay" class="bag-overlay" onclick="closeBag()"></div>
+  <aside id="bagDrawer" class="bag-drawer">
+    <div class="bag-header">
       <h2>your bag</h2>
-      <button class="close-btn" onclick="closeBag()">&times;</button>
+      <button class="close-btn" onclick="closeBag()">×</button>
     </div>
-    <div class="cart-items" id="cartItems">
-      <p style="color:#5F5A53; text-align:center; margin-top:36px;">your bag is empty.</p>
+    <div id="bagItems" class="bag-items">
+      <p class="empty-msg">your bag is empty.</p>
     </div>
-    <div class="cart-footer">
-      <div class="cart-total"><span>total</span><span id="cartTotal">$0.00</span></div>
-      <input type="text" class="checkout-input" id="customerName" placeholder="full name" />
-      <input type="text" class="checkout-input" id="customerCity" placeholder="city / country" />
+    <div class="bag-footer">
+      <div class="total-row">
+        <span>total</span>
+        <span id="bagTotal">$0.00</span>
+      </div>
       <button class="checkout-btn" onclick="checkoutWhatsApp()">order on whatsapp</button>
     </div>
   </aside>
 
+  <footer>
+    <p>© 2026 sera skin — clean, minimalist skincare.</p>
+  </footer>
+
   <script>
-    let cart = [];
+    let bag = [];
 
     function openBag() {
-      document.getElementById('overlay').classList.add('open');
-      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('bagDrawer').classList.add('open');
+      document.getElementById('bagOverlay').classList.add('open');
     }
 
     function closeBag() {
-      document.getElementById('overlay').classList.remove('open');
-      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('bagDrawer').classList.remove('open');
+      document.getElementById('bagOverlay').classList.remove('open');
     }
 
-    function addToCart(name, price) {
-      const found = cart.find(i => i.name === name);
-      if (found) found.qty += 1;
-      else cart.push({ name, price, qty: 1 });
-      renderCart();
+    function addToBag(name, price) {
+      const existing = bag.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ name, price, qty: 1 });
+      }
+      updateBagUI();
       openBag();
     }
 
-    function changeQty(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) cart.splice(index, 1);
-      renderCart();
+    function removeFromBag(index) {
+      bag.splice(index, 1);
+      updateBagUI();
     }
 
-    function renderCart() {
-      document.getElementById('bagCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById('cartTotal').textContent = '$' + cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
-      const box = document.getElementById('cartItems');
-      if (!cart.length) {
-        box.innerHTML = '<p style="color:#5F5A53; text-align:center; margin-top:36px;">your bag is empty.</p>';
+    function updateBagUI() {
+      const countEl = document.getElementById('bagCount');
+      const itemsEl = document.getElementById('bagItems');
+      const totalEl = document.getElementById('bagTotal');
+
+      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = $${totalPrice.toFixed(2)};
+
+      if (bag.length === 0) {
+        itemsEl.innerHTML = '<p class="empty-msg">your bag is empty.</p>';
         return;
       }
-      box.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <div><h4>${item.name}</h4><span>$${item.price.toFixed(2)} each</span></div>
+
+      itemsEl.innerHTML = bag.map((item, i) => `
+        <div class="bag-item">
           <div>
-            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-            <span style="margin:0 6px;">${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            <strong>${item.name}</strong>
+            <p>$${item.price.toFixed(2)} × ${item.qty}</p>
           </div>
+          <button class="remove-btn" onclick="removeFromBag(${i})">remove</button>
         </div>
       `).join('');
     }
 
     function checkoutWhatsApp() {
-      if (!cart.length) return alert('Please add at least one product.');
-      const name = document.getElementById('customerName').value.trim();
-      const city = document.getElementById('customerCity').value.trim();
-      if (!name || !city) return alert('Please enter your name and city/country.');
-      const items = cart.map(i => - ${i.name} (x${i.qty}): $${(i.price * i.qty).toFixed(2)}).join('\n');
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
-      const phone = '212600000000';
-      window.open(https://wa.me/${phone}?text=${encodeURIComponent(`hello sera skin! i'd like to order:\n${items}\n\ntotal: $${total}\nname: ${name}\nlocation: ${city})}`, '_blank');
+      if (bag.length === 0) return;
+      const phone = '212600000000'; // بدلي هاد الرقم برقمك الحقيقي بلا +
+      const lines = bag.map(i => - ${i.name} (x${i.qty}) — $${(i.price * i.qty).toFixed(2)});
+      const total = bag.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
+      const message = encodeURIComponent(Hello sera skin! I'd like to order:\n${lines.join('\n')}\n\nTotal: $${total});
+      window.open(https://wa.me/${phone}?text=${message}, '_blank');
     }
   </script>
-  <script>
-  (() => {
-    const hero = document.querySelector('.hero');
-    if (!hero) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let ticking = false;
-
-    const updateScrollMotion = () => {
-      const rect = hero.getBoundingClientRect();
-      const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1.5);
-      const yOffset = Math.round(progress * 44);
-      const scale = (1.04 + progress * 0.05).toFixed(3);
-
-      hero.style.setProperty('--parallax-y', ${yOffset}px);
-      hero.style.setProperty('--scroll-scale', scale);
-      ticking = false;
-    };
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScrollMotion);
-        ticking = true;
-      }
-    }, { passive: true });
-
-    updateScrollMotion();
-  })();
-</script>
 </body>
 </html>
