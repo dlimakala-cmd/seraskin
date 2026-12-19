@@ -154,10 +154,14 @@
     function checkoutWhatsApp() {
       if (bag.length === 0) return;
       const phone = '212600000000'; // بدلي هاد الرقم برقمك الحقيقي بلا +
-   const lines = bag.map((i) => - ${i.name} (x${i.qty}) - $${(i.price * i.qty).toFixed(2)});
-    const total = bag.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
-    const message = encodeURIComponent(Hello sera skin! I'd like to order:\n${lines.join('\n')}\n\nTotal: $${total});
-    window.open(https://wa.me/${phone}?text=${message}, '_blank');
+  const lines = bag.map(function (i) {
+    return '- ' + i.name + ' (x' + i.qty + ') - $' + (i.price * i.qty).toFixed(2);
+  });
+  const total = bag.reduce(function (sum, i) {
+    return sum + i.price * i.qty;
+  }, 0).toFixed(2);
+  const message = encodeURIComponent("Hello sera skin! I'd like to order:\n" + lines.join('\n') + '\n\nTotal: $' + total);
+  window.open('https://wa.me/' + phone + '?text=' + message, '_blank');
     }
   </script>
 </body>
